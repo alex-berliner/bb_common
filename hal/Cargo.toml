@@ -2,6 +2,7 @@
 name = "bb-hal"
 version = "0.1.0"
 edition = "2021"
+license = "MIT"
 description = "Board support for the two-player handheld (RP2350B): power, battery, USB console, buttons, screen"
 
 [dependencies]

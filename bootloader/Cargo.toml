@@ -2,6 +2,7 @@
 name = "bb-bootloader"
 version = "0.1.0"
 edition = "2021"
+license = "MIT"
 
 # Its own workspace: it needs embassy-rp features the HAL must not have.
 [workspace]

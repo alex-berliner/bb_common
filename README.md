@@ -86,3 +86,7 @@ alone it may turn off instead of restarting.
 One game at a time: loading one replaces the last. Nothing is reserved for saves yet.
 
 The schematic and pin map are in the mega_blastoise repo (`hardware/ref_design`).
+
+## Licence
+
+MIT: see [LICENSE](LICENSE).
