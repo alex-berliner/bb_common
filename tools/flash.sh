@@ -8,8 +8,8 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ELF="${1:?usage: tools/flash.sh <elf | example>}"
 if [ ! -f "$ELF" ]; then
-  (cd "$HERE/.." && cargo build --release --example "$ELF")
-  ELF="$HERE/../target/thumbv8m.main-none-eabihf/release/examples/$ELF"
+  (cd "$HERE/../hal" && cargo build --release --example "$ELF")
+  ELF="$HERE/../hal/target/thumbv8m.main-none-eabihf/release/examples/$ELF"
 fi
 UF2="$(mktemp --suffix=.uf2)"
 trap 'rm -f "$UF2"' EXIT

@@ -5,7 +5,7 @@ The elf2uf2-rs on this machine knows only the RP2040's family, which the RP2350'
 loader ignores. Writes every loadable segment's file bytes at its load (flash) address,
 256 bytes a block, as the UF2 spec and rp2350 datasheet 5.5 describe.
 
-Flash is split (mega_blastoise's crates/ref_bootloader): the boot loader owns 0x10000000-0x1000FFFF, applications
+Flash is split (bootloader/): the boot loader owns 0x10000000-0x1000FFFF, applications
 start at 0x10010000. By default a block below 0x10010000 is refused, so an application UF2 can
 never overwrite the boot loader. --boot-loader allows them, for the boot loader's own UF2 and
 for a combined one (boot loader and application in one file, for a blank board); the boot loader

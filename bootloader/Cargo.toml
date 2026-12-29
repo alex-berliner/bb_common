@@ -1,0 +1,21 @@
+[package]
+name = "bb-bootloader"
+version = "0.1.0"
+edition = "2021"
+
+# Its own workspace: it needs embassy-rp features the HAL must not have.
+[workspace]
+
+[dependencies]
+cortex-m = { version = "0.7", features = ["inline-asm"] }
+cortex-m-rt = "0.7"
+# Only for the register definitions, the IMAGE_DEF block (imagedef-secure-exe: the boot ROM
+# starts only an image with one in its first 4 KB) and the boot ROM's reboot call.
+# embassy_rp::init() is never called, so the image leaves the chip as the ROM left it.
+embassy-rp = { version = "0.8", features = ["rp235xb", "critical-section-impl", "unstable-pac", "imagedef-secure-exe"] }
+
+[profile.release]
+debug = 2
+lto = true
+opt-level = "s"
+codegen-units = 1

@@ -1,7 +1,7 @@
 MEMORY {
     /*
      * The reference board's 16 MB GD25Q128, above the 64 KB boot loader
-     * (mega_blastoise's crates/ref_bootloader): the boot ROM starts the boot loader (the only
+     * (bootloader/): the boot ROM starts the boot loader (the only
      * image with an IMAGE_DEF), and it starts this image at 0x10010000.
      */
     FLASH : ORIGIN = 0x10010000, LENGTH = 16320K

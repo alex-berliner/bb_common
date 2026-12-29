@@ -5,7 +5,7 @@ use embedded_alloc::Heap;
 #[global_allocator]
 pub static HEAP: Heap = Heap::empty();
 
-/// `battleboy_hal::init_heap!(384 * 1024);`: give the allocator that much RAM (512 KB is all
+/// `bb_hal::init_heap!(384 * 1024);`: give the allocator that much RAM (512 KB is all
 /// there is). Once, at the start of `main`, before anything allocates and before
 /// [`start`](crate::start), whose USB buffers live on it.
 #[macro_export]

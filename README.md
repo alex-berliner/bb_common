@@ -1,7 +1,16 @@
-# battleboy_hal
+# bb_common
 
-Board support for the two-player handheld (RP2350B, 320x480 panel, one Li-Po cell). A game
-brings its rules and its drawing; this crate brings the rest:
+What every game on the two-player handheld shares (RP2350B, 320x480 panel, one Li-Po cell):
+
+| Part | What it is |
+|---|---|
+| `hal/` | the `bb-hal` crate a game builds on |
+| `bootloader/` | the first 64 KB of flash: starts the game, or USB update mode |
+| `tools/` | load a game (`flash.sh`), talk to the board (`console.py`), make UF2s (`elf2uf2.py`) |
+
+## The HAL
+
+A game brings its rules and its drawing; `hal/` brings the rest:
 
 | Module | What it does |
 |---|---|
@@ -18,17 +27,17 @@ is the raw voltage).
 ## Try it
 
 ```
-tools/flash.sh hello               # examples/hello.rs: a whole game, two squares and a console
+tools/flash.sh hello               # hal/examples/hello.rs: a whole game, two squares and a console
 tools/console.py 3 :help :batt     # talk to the board
 ```
 
 ## Start a game
 
-1. `cargo new` a crate beside this repo and copy `.cargo/config.toml` and `rust-toolchain.toml` into it.
-2. Depend on `battleboy-hal = { path = "../battleboy_hal" }`, `embassy-executor`, `embassy-sync`,
-   `cortex-m-rt` and `defmt`, at the versions in this Cargo.toml. No build script or memory.x is
+1. `cargo new` a crate beside this repo and copy `hal/.cargo/config.toml` and `rust-toolchain.toml` into it.
+2. Depend on `bb-hal = { path = "../bb_common/hal" }`, `embassy-executor`, `embassy-sync`,
+   `cortex-m-rt` and `defmt`, at the versions in `hal/Cargo.toml`. No build script or memory.x is
    needed; copy `[profile.release]` too.
-3. Start from `examples/hello.rs`.
+3. Start from `hal/examples/hello.rs`.
 4. `cargo build --release`, then `tools/flash.sh <the built file>`.
 
 ## Console commands every game gets
@@ -39,8 +48,13 @@ Every other line goes to the game's `on_line`. If the game hangs for 5 s the boa
 `:panic` gives the address it was stuck at: `addr2line -e <elf> <PC>` names the line. On the cell
 alone it may turn off instead of restarting.
 
-## Where the rest is
+## Flash layout
 
-The board's schematic, pin map and boot loader are in the mega_blastoise repo
-(`hardware/ref_design`, `crates/ref_bootloader`). Games are linked at 0x10010000, above the boot
-loader; `elf2uf2.py` refuses to write over it.
+| Address | What |
+|---|---|
+| 0x10000000, 64 KB | the boot loader |
+| 0x10010000 to the end of 16 MB | the game (`hal/memory.x`, which a game gets by linking the HAL) |
+
+One game at a time: loading one replaces the last. Nothing is reserved for saves yet.
+
+The schematic and pin map are in the mega_blastoise repo (`hardware/ref_design`).
