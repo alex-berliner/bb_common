@@ -6,11 +6,13 @@
 
 use core::sync::atomic::{AtomicU16, Ordering};
 
+#[cfg(target_os = "none")]
 use embassy_rp::pac;
 use embassy_time::{Duration, Instant, Timer};
 
 /// In the order of [`held`]'s bits.
-#[derive(Clone, Copy, PartialEq, Eq, Debug, defmt::Format)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[cfg_attr(target_os = "none", derive(defmt::Format))]
 pub enum Key {
     Up,
     Down,
@@ -24,7 +26,8 @@ pub enum Key {
     Start,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug, defmt::Format)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[cfg_attr(target_os = "none", derive(defmt::Format))]
 pub enum Action {
     Press,
     /// Still down after [`HOLD_MS`]; sent once a press.
@@ -33,7 +36,8 @@ pub enum Action {
     Release { held: bool },
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug, defmt::Format)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[cfg_attr(target_os = "none", derive(defmt::Format))]
 pub struct KeyEvent {
     /// 1 or 2.
     pub seat: u8,
@@ -59,8 +63,28 @@ pub fn held(seat: u8) -> u16 {
     HELD[(seat == 2) as usize].load(Ordering::Relaxed)
 }
 
+#[cfg(target_os = "none")]
 fn low(gpio: usize) -> bool {
     pac::SIO.gpio_in(gpio / 32).read() >> (gpio % 32) & 1 == 0
+}
+
+/// The page's buttons, as the pins they would pull low.
+#[cfg(target_arch = "wasm32")]
+static PULLED: core::sync::atomic::AtomicU32 = core::sync::atomic::AtomicU32::new(0);
+
+#[cfg(target_arch = "wasm32")]
+fn low(gpio: usize) -> bool {
+    PULLED.load(Ordering::Relaxed) >> gpio & 1 == 1
+}
+
+/// What the page holds down on one seat, in the order of [`held`]'s bits.
+#[cfg(target_arch = "wasm32")]
+pub(crate) fn pull(seat: usize, down: u32) {
+    let mut pins = PULLED.load(Ordering::Relaxed);
+    for (i, gpio) in GPIO[seat].iter().enumerate() {
+        pins = pins & !(1 << gpio) | (down >> i & 1) << gpio;
+    }
+    PULLED.store(pins, Ordering::Relaxed);
 }
 
 /// Each seat's Start as the pin reads now, not debounced.

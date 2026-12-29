@@ -1,7 +1,7 @@
 //! A whole game: each seat's D-pad moves its own square, and the console repeats what you type.
 //! `tools/flash.sh hello`
 
-#![no_std]
+#![cfg_attr(target_os = "none", no_std)]
 #![no_main]
 
 use embassy_executor::Spawner;

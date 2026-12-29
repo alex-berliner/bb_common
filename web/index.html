@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BattleBoy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="device">
+  <canvas id="panel" width="320" height="480"></canvas>
+</main>
+<footer>
+  <select id="game" aria-label="Game"></select>
+  <button id="turn">Turn round</button>
+  <button id="restart">Restart</button>
+  <button id="talk" aria-expanded="false">Console</button>
+  <span class="keys"><b>Near seat</b> WASD, Z X C V = A B X Y, Q select, E start</span>
+  <span class="keys"><b>Far seat</b> arrows, , . / M = A B X Y, right Shift select, Enter start</span>
+</footer>
+<section id="console" hidden>
+  <pre id="log" aria-live="polite"></pre>
+  <form><input id="line" aria-label="Console line" autocomplete="off" spellcheck="false" placeholder=":help"></form>
+</section>
+<script type="module" src="emulator.js"></script>
+</body>
+</html>

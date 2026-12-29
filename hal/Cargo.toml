@@ -5,19 +5,30 @@ edition = "2021"
 description = "Board support for the two-player handheld (RP2350B): power, battery, USB console, buttons, screen"
 
 [dependencies]
+embassy-executor = { version = "0.9", features = ["executor-thread"] }
+embassy-time = "0.5"
+embassy-sync = "0.6"
+
+[target.'cfg(target_os = "none")'.dependencies]
 cortex-m = { version = "0.7", features = ["inline-asm"] }
 cortex-m-rt = "0.7"
 defmt = "1.0"
 rtt-target = { version = "0.6", features = ["defmt"] }
-embassy-executor = { version = "0.9", features = ["arch-cortex-m", "executor-thread", "defmt"] }
+embassy-executor = { version = "0.9", features = ["arch-cortex-m", "defmt"] }
 # rp235xb: the 48-GPIO chip. imagedef-none: the image sits above the 64 KB boot loader, which starts it.
 embassy-rp = { version = "0.8", features = ["defmt", "critical-section-impl", "time-driver", "unstable-pac", "rp235xb", "imagedef-none"] }
 embassy-time = { version = "0.5", features = ["defmt"] }
-embassy-sync = "0.6"
 embassy-usb = { version = "0.6", features = ["defmt"] }
 embedded-alloc = "0.5"
 pio = "0.3"
 fixed = "1"
+
+# The browser (tools/web.sh). wasm-bindgen is pinned because its command-line tool must match.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+embassy-executor = { version = "0.9", features = ["arch-wasm"] }
+embassy-time = { version = "0.5", features = ["wasm"] }
+critical-section = { version = "1", features = ["std"] }
+wasm-bindgen = "=0.2.121"
 
 [profile.release]
 opt-level = 3
