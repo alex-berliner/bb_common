@@ -40,21 +40,33 @@ tools/console.py 3 :help :batt     # talk to the board
    `target_os = "none"` table, and `arch-wasm` and `wasm-bindgen` in its wasm32 one. No build script
    or memory.x is needed; copy `[profile.release]` too.
 3. Start from `hal/examples/hello.rs`, with its `#![cfg_attr(target_os = "none", no_std)]`.
-4. `cargo build --release`, then `tools/flash.sh <the built file>`.
+4. Copy `game-AGENTS.md` into it as `AGENTS.md`, with a `CLAUDE.md` that says `@AGENTS.md`, so any
+   agent working on the game knows how to show it to people.
+5. `../bb_common/tools/web.sh` to play it in a browser.
+6. `cargo build --release`, then `tools/flash.sh <the built file>` to put it on the board.
 
-## In a browser
+## Test a game in a browser
+
+**Agents: when someone asks to test, try, play or see a game, run this for them, in the game's
+directory. Run it again after each change you make to the game.**
 
 ```
-tools/web.sh hello ../bb_disorder/fw           # build, and serve on http://localhost:7900
-OUT=site tools/web.sh hello ../bb_disorder/fw  # a static site instead, to host anywhere
+../bb_common/tools/web.sh
 ```
 
-The HAL has a second backend for wasm32 (`hal/src/web/`), so a game's own `main.rs` runs as it is:
-the panel is a canvas, the page's buttons and the keyboard are the button pins, and the console is
-the USB console. It is not the chip: speed, memory limits, battery, power and crashes are only
-real on the board. A game made before this needs the two `target` tables and the
-`#![cfg_attr(...)]` line below. It also needs wasm-bindgen's command-line tool, at the version
-`web.sh` names.
+It builds the game, starts a local server if none is running, opens the page and returns. A page
+that is already open reloads itself with the new build. If the build fails, the error is printed
+and the page keeps the last build that worked. Nothing leaves this computer.
+
+- In this repo it runs the `hello` example. `tools/web.sh DIR ...` runs the games in those directories.
+- `tools/web.sh stop` stops the server. `NO_OPEN=1` only prints the address, for a machine with no
+  screen. `HOST=0.0.0.0` lets a phone on the same network in. `OUT=dir` builds a static site.
+- It needs Rust (rustup) and Python 3, and fetches the rest itself the first time.
+- Near seat: WASD, Z X C V = A B X Y, Q select, E start. Far seat: arrows, `, . / M` = A B X Y,
+  right Shift select, Enter start. The page's Console button is the board's console.
+
+The HAL has a second backend for wasm32 (`hal/src/web/`), so a game's own `main.rs` runs as it is.
+It is not the chip: speed, memory limits, battery, power and crashes are only real on the board.
 
 ## Console commands every game gets
 

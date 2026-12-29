@@ -140,6 +140,13 @@ async function main() {
   $('game').hidden = games.length < 2;
   $('game').onchange = () => { location.search = `?game=${encodeURIComponent($('game').value)}`; };
 
+  // The local server (tools/web_server.py) says which build it has; a plain host has no /events.
+  let build = null;
+  new EventSource(`events?game=${encodeURIComponent(name)}`).onmessage = (e) => {
+    if (build !== null && e.data !== build) location.reload();
+    build = e.data;
+  };
+
   const mod = await import(`./games/${name}/game.js`);
   const { memory } = await mod.default();
   game = mod;
