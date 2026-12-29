@@ -43,7 +43,8 @@ body {
   position: relative;
   height: calc(var(--u) * 142);
 }
-.deck.far { transform: rotate(180deg); }
+/* Both decks stay upright for the one person at the page, whichever way the device is. */
+#device.turned .deck { transform: rotate(180deg); }
 .deck button {
   position: absolute;
   width: calc(var(--w) * var(--u));

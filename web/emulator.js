@@ -41,11 +41,16 @@ let game = null;
 const holders = [0, 1].map(() => BUTTONS.map(() => new Set()));
 const elements = [[], []];
 
+// Directions go by the page: up is up on the screen for both seats. The seat on the far side of
+// the screen sits facing the other way, so to its game that is down.
+const turned = () => $('device').classList.contains('turned');
+const wired = (seat, i) => (i < 4 && (seat === 1) !== turned() ? i ^ 1 : i);
+
 function hold(seat, i, who, down) {
   const set = holders[seat][i];
   if (down) set.add(who); else set.delete(who);
   elements[seat][i].classList.toggle('down', set.size > 0);
-  game?.bb_keys(seat, holders[seat].reduce((bits, s, n) => bits | (s.size > 0) << n, 0));
+  game?.bb_keys(seat, holders[seat].reduce((bits, s, n) => bits | (s.size > 0) << wired(seat, n), 0));
 }
 
 function releaseAll() {
@@ -113,7 +118,10 @@ function say(line) {
   if (atEnd) log.scrollTop = log.scrollHeight;
 }
 
-$('turn').onclick = () => $('device').classList.toggle('turned');
+$('turn').onclick = () => {
+  releaseAll(); // what is held would change meaning
+  $('device').classList.toggle('turned');
+};
 $('restart').onclick = () => location.reload();
 $('talk').onclick = () => {
   const open = $('console').toggleAttribute('hidden') === false;

@@ -64,6 +64,8 @@ and the page keeps the last build that worked. Nothing leaves this computer.
 - It needs Rust (rustup) and Python 3, and fetches the rest itself the first time.
 - Near seat: WASD, Z X C V = A B X Y, Q select, E start. Far seat: arrows, `, . / M` = A B X Y,
   right Shift select, Enter start. The page's Console button is the board's console.
+- Both seats' controls are upright and go by the page, so up is up on the screen for either. On the
+  board the far player sits opposite, and their up is the other way.
 
 The HAL has a second backend for wasm32 (`hal/src/web/`), so a game's own `main.rs` runs as it is.
 It is not the chip: speed, memory limits, battery, power and crashes are only real on the board.
