@@ -33,7 +33,7 @@ tools/console.py 3 :help :batt     # talk to the board
 
 ## Console commands every game gets
 
-`:help` `:off` `:on` `:batt` `:charge on|off` `:panic` `:panic clear` `:freeze` `:reset` `:bl`
+`:help` `:off` `:on` `:batt` `:charge on|off` `:panic` `:panic clear` `:usblog` `:freeze` `:reset` `:bl`
 
 Every other line goes to the game's `on_line`. If the game hangs for 5 s the board restarts and
 `:panic` gives the address it was stuck at: `addr2line -e <elf> <PC>` names the line. On the cell

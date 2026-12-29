@@ -17,6 +17,7 @@ pub mod lcd;
 pub mod power;
 pub mod tiles;
 pub mod usb;
+mod usblog;
 
 pub use embassy_rp;
 

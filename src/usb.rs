@@ -177,6 +177,9 @@ fn dispatch(line: &str, on_line: OnLine) {
                 None => log_line("[panic] none stored"),
             }
         }
+        ":usblog" => {
+            crate::usblog::DUMP.signal(());
+        }
         // For testing the freeze detector.
         ":freeze" => loop {
             cortex_m::asm::nop();
@@ -203,7 +206,7 @@ fn dispatch(line: &str, on_line: OnLine) {
             log_line("[panic] cleared");
         }
         ":help" => {
-            log_line("[board] :off :on :batt :charge on|off :panic :panic clear :freeze :reset :bl");
+            log_line("[board] :off :on :batt :charge on|off :panic :panic clear :usblog :freeze :reset :bl");
             on_line(cmd);
         }
         other => on_line(other),
@@ -290,6 +293,9 @@ pub(crate) fn init(usb_periph: Peri<'static, USB>, spawner: &Spawner, cfg: Confi
         }
     });
 
+    builder.handler(Box::leak(Box::new(crate::usblog::Watch)));
+    spawner.spawn(crate::usblog::task()).expect("usblog");
+    spawner.spawn(crate::usblog::dump()).expect("usblog");
     let usb: &'static mut UsbDevice<'static, UsbDriver<'static, USB>> =
         Box::leak(Box::new(builder.build()));
 
