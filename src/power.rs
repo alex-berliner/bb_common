@@ -8,7 +8,7 @@
 //! counts, or the long-hold reset meant to turn the device off would latch it on again.
 //! With USB in, 3V3 stays up whatever PWR_HOLD does.
 //!
-//! [`AUTO_ON`], until the Start domes are fitted (Alex, 2026-12-29): a boot with neither Start
+//! [`AUTO_ON`], until the Start domes are fitted (2026-12-29): a boot with neither Start
 //! down latches PWR_HOLD by itself, so a board started by USB stays on when USB goes. The
 //! console's `:off` and `:on` set the latch, and a flat cell clears it.
 //!

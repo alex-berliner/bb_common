@@ -1,4 +1,4 @@
-# handheld_hal
+# battleboy_hal
 
 Board support for the two-player handheld (RP2350B, 320x480 panel, one Li-Po cell). A game
 brings its rules and its drawing; this crate brings the rest:
@@ -25,7 +25,7 @@ tools/console.py 3 :help :batt     # talk to the board
 ## Start a game
 
 1. `cargo new` a crate beside this repo and copy `.cargo/config.toml` and `rust-toolchain.toml` into it.
-2. Depend on `handheld-hal = { path = "../handheld_hal" }`, `embassy-executor`, `embassy-sync`,
+2. Depend on `battleboy-hal = { path = "../battleboy_hal" }`, `embassy-executor`, `embassy-sync`,
    `cortex-m-rt` and `defmt`, at the versions in this Cargo.toml. No build script or memory.x is
    needed; copy `[profile.release]` too.
 3. Start from `examples/hello.rs`.

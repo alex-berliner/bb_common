@@ -6,19 +6,19 @@
 
 use embassy_executor::Spawner;
 use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, channel::Channel};
-use handheld_hal::keys::{Action, Key, KeyEvent};
-use handheld_hal::{lcd, usb};
+use battleboy_hal::keys::{Action, Key, KeyEvent};
+use battleboy_hal::{lcd, usb};
 
 static KEYS: Channel<CriticalSectionRawMutex, KeyEvent, 16> = Channel::new();
 
 #[embassy_executor::main]
 async fn main(spawner: Spawner) {
-    let p = handheld_hal::init();
-    handheld_hal::init_heap!(64 * 1024);
-    let mut lcd = handheld_hal::start(
+    let p = battleboy_hal::init();
+    battleboy_hal::init_heap!(64 * 1024);
+    let mut lcd = battleboy_hal::start(
         p,
         &spawner,
-        handheld_hal::Config {
+        battleboy_hal::Config {
             usb: usb::Config {
                 manufacturer: "handheld",
                 product: "Hello",

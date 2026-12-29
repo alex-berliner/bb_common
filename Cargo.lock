@@ -69,6 +69,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "battleboy-hal"
+version = "0.1.0"
+dependencies = [
+ "cortex-m",
+ "cortex-m-rt",
+ "defmt 1.0.1",
+ "embassy-executor",
+ "embassy-rp",
+ "embassy-sync 0.6.2",
+ "embassy-time",
+ "embassy-usb",
+ "embedded-alloc",
+ "fixed",
+ "pio",
+ "rtt-target",
+]
+
+[[package]]
 name = "bit-set"
 version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -737,24 +755,6 @@ dependencies = [
  "cfg-if",
  "crunchy",
  "zerocopy",
-]
-
-[[package]]
-name = "handheld-hal"
-version = "0.1.0"
-dependencies = [
- "cortex-m",
- "cortex-m-rt",
- "defmt 1.0.1",
- "embassy-executor",
- "embassy-rp",
- "embassy-sync 0.6.2",
- "embassy-time",
- "embassy-usb",
- "embedded-alloc",
- "fixed",
- "pio",
- "rtt-target",
 ]
 
 [[package]]
